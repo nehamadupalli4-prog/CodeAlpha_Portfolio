@@ -1,0 +1,395 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Liberation Sans', Arial, sans-serif;
+    color: #1e2433;
+    -webkit-print-color-adjust: exact;
+  }
+  .page {
+    width: 794px;
+    height: 1123px;
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: avoid; }
+
+  /* Sidebar */
+  .sidebar {
+    width: 268px;
+    background: linear-gradient(160deg, #1e1b4b 0%, #312e81 55%, #0f172a 100%);
+    color: #f1f2fb;
+    padding: 40px 28px;
+  }
+  .photo-wrap {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255,255,255,0.35);
+    margin: 0 auto 22px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  .photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .side-name {
+    text-align: center;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+  .side-title {
+    text-align: center;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #a5b4fc;
+    margin-bottom: 26px;
+  }
+
+  .side-section { margin-bottom: 26px; }
+  .side-heading {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #67e8f9;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+  }
+  .contact-item {
+    font-size: 10.5px;
+    line-height: 1.7;
+    color: #dbe0f5;
+    word-break: break-word;
+  }
+  .contact-item strong { color: #fff; display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: #a5b4fc; }
+
+  .skill-row { margin-bottom: 10px; }
+  .skill-name { font-size: 10.5px; color: #f1f2fb; margin-bottom: 4px; }
+  .skill-bar-track { width: 100%; height: 5px; border-radius: 4px; background: rgba(255,255,255,0.15); overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #818cf8, #67e8f9); }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag-pill {
+    font-size: 9.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #f1f2fb;
+  }
+
+  .lang-row { display: flex; justify-content: space-between; font-size: 10.5px; margin-bottom: 8px; color: #dbe0f5; }
+  .lang-level { color: #67e8f9; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .hobby-text { font-size: 10.5px; line-height: 1.6; color: #dbe0f5; }
+
+  /* Main content */
+  .main {
+    flex: 1;
+    padding: 44px 40px;
+  }
+  .main-header {
+    margin-bottom: 22px;
+  }
+  .main-name {
+    font-size: 30px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+  }
+  .main-title {
+    font-size: 13px;
+    color: #6366f1;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-top: 2px;
+  }
+
+  .section { margin-bottom: 24px; }
+  .section-heading {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #0f172a;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #6366f1;
+  }
+  .summary-text { font-size: 11.5px; line-height: 1.7; color: #333c4d; }
+
+  .entry { margin-bottom: 16px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2px;
+  }
+  .entry-title { font-size: 12.5px; font-weight: 700; color: #0f172a; }
+  .entry-org { font-size: 11px; color: #6366f1; font-weight: 600; margin-bottom: 6px; }
+  .entry-date { font-size: 10px; color: #8a93a8; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+  .entry ul { margin: 0; padding-left: 16px; }
+  .entry li {
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: #4a5266;
+    margin-bottom: 4px;
+  }
+  .entry li::marker { color: #06b6d4; }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+  }
+  .project-entry { margin-bottom: 0; }
+  .project-title { font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 5px; }
+  .project-entry ul { margin: 0; padding-left: 15px; }
+  .project-entry li { font-size: 10px; line-height: 1.55; color: #4a5266; margin-bottom: 3px; }
+  .project-entry li::marker { color: #8b5cf6; }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="page">
+    <div class="sidebar">
+      <div class="photo-wrap"><img src="assets/photo.jpg" alt="Neha Madupalli" /></div>
+      <div class="side-name">Neha Madupalli</div>
+      <div class="side-title">Data Analyst &amp; Full Stack Developer</div>
+
+      <div class="side-section">
+        <div class="side-heading">Contact</div>
+        <div class="contact-item"><strong>Email</strong>nehamadupalli@gmail.com</div>
+        <div class="contact-item" style="margin-top:10px;"><strong>Location</strong>Nuzvid, Andhra Pradesh, India</div>
+        <div class="contact-item" style="margin-top:10px;"><strong>GitHub</strong>github.com/nehamadupalli4-prog</div>
+        <div class="contact-item" style="margin-top:10px;"><strong>LinkedIn</strong>linkedin.com/in/neha-madupalli-b54851354</div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-heading">Skills</div>
+        <div class="skill-row">
+          <div class="skill-name">Full Stack Development</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Data Analysis</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Frontend Development</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Power BI</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Artificial Intelligence</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-name">Web Development</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+        </div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-heading">Strengths</div>
+        <div class="tag-row">
+          <span class="tag-pill">Problem-Solving</span>
+          <span class="tag-pill">Time Management</span>
+          <span class="tag-pill">Communication</span>
+        </div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-heading">Languages</div>
+        <div class="lang-row"><span>Telugu</span><span class="lang-level">Fluent</span></div>
+        <div class="lang-row"><span>English</span><span class="lang-level">Fluent</span></div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-heading">Interests</div>
+        <div class="hobby-text">Learning new things and continuously improving myself.</div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="main-header">
+        <div class="main-name">Neha Madupalli</div>
+        <div class="main-title">DATA ANALYST / FULL STACK DEVELOPER</div>
+      </div>
+
+      <div class="section">
+        <div class="section-heading">Summary</div>
+        <p class="summary-text">
+          Aspiring Data Analyst and Full Stack Developer currently in the third year of a B.Tech program.
+          Passionate about leveraging data to drive insights and building end-to-end web applications.
+          Seeking internship opportunities to apply and expand skills in data analysis, Power BI, and full
+          stack development while contributing to innovative projects.
+        </p>
+      </div>
+
+      <div class="section">
+        <div class="section-heading">Experience</div>
+
+        <div class="entry">
+          <div class="entry-title-row">
+            <span class="entry-title">Full Stack Developer Intern</span>
+            <span class="entry-date">June 2026</span>
+          </div>
+          <div class="entry-org">Future Interns</div>
+          <ul>
+            <li>Developed and maintained full-stack web applications using React, Node.js, and MongoDB, improving data processing efficiency by 20%.</li>
+            <li>Implemented RESTful APIs and integrated third-party services, enhancing system functionality and user experience.</li>
+            <li>Collaborated with senior developers to design and deploy scalable features, reducing bug reports by 15%.</li>
+            <li>Utilized Git for version control and participated in code reviews, ensuring high-quality, maintainable codebases.</li>
+            <li>Contributed to front-end UI development, optimizing responsiveness and accessibility across devices.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-title-row">
+            <span class="entry-title">Data Analyst Intern</span>
+          </div>
+          <div class="entry-org">Thiranex</div>
+          <ul>
+            <li>Analyzed large datasets using SQL and Python to identify key trends and derive actionable insights, supporting strategic business decisions.</li>
+            <li>Developed interactive dashboards with Tableau, enhancing data visualization and reporting efficiency by 25% for cross-functional teams.</li>
+            <li>Cleaned and transformed raw data, ensuring data integrity and accuracy for critical analytical projects.</li>
+            <li>Collaborated with senior analysts to optimize data collection processes and improve data quality.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-title-row">
+            <span class="entry-title">Frontend Developer &amp; Power BI Intern</span>
+          </div>
+          <div class="entry-org">CodeAlpha</div>
+          <ul>
+            <li>Developed and optimized responsive web interfaces using modern frontend technologies, enhancing user experience and engagement.</li>
+            <li>Designed and implemented interactive Power BI dashboards to visualize key business metrics.</li>
+            <li>Collaborated with cross-functional teams to gather requirements and deliver robust, scalable solutions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page">
+    <div class="sidebar">
+      <div class="side-section" style="margin-top: 4px;">
+        <div class="side-heading">Education</div>
+        <div class="contact-item">
+          <strong style="color:#a5b4fc;">B.Tech, Computer Science</strong>
+          Ramachandra College of Engineering, Vatluru
+          <br /><span style="color:#67e8f9;">Aug 2024 &ndash; Present</span>
+        </div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-heading">Certifications</div>
+        <div class="hobby-text" style="line-height:1.9;">
+          Full Stack Internship &ndash; Future Interns<br/>
+          ServiceNow Micro-Certification<br/>
+          HackerRank SQL (Basic)<br/>
+          HP LIFE &ndash; AI, Data Science &amp; Presenting Data<br/>
+          Scaler Topics &ndash; Java Fundamentals<br/>
+          Unstop &ndash; Python (x2)<br/>
+          CodeNow &amp; Simplilearn &ndash; C Programming
+        </div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-heading">Tools</div>
+        <div class="tag-row">
+          <span class="tag-pill">Git</span>
+          <span class="tag-pill">GitHub</span>
+          <span class="tag-pill">VS Code</span>
+          <span class="tag-pill">Figma</span>
+          <span class="tag-pill">Power BI</span>
+          <span class="tag-pill">Postman</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="section" style="margin-top: 44px;">
+        <div class="section-heading">Education</div>
+        <div class="entry">
+          <div class="entry-title-row">
+            <span class="entry-title">Bachelor of Technology &mdash; Computer Science</span>
+            <span class="entry-date">Aug 2024 &ndash; Present</span>
+          </div>
+          <div class="entry-org">Ramachandra College of Engineering, Vatluru</div>
+          <ul>
+            <li>Currently pursuing the 3rd year of a Bachelor of Technology degree program.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-heading">Projects</div>
+        <div class="project-grid">
+          <div class="project-entry">
+            <div class="project-title">MathMind.AI</div>
+            <ul>
+              <li>Developed an intelligent application designed to solve mathematical problems.</li>
+              <li>Engineered a system to provide step-by-step solutions and enhance user learning.</li>
+            </ul>
+          </div>
+          <div class="project-entry">
+            <div class="project-title">TravelMate</div>
+            <ul>
+              <li>Created a comprehensive travel planning and assistance application.</li>
+              <li>Built features to organize itineraries, discover destinations, and manage travel logistics.</li>
+            </ul>
+          </div>
+          <div class="project-entry">
+            <div class="project-title">BookBuddy.AI</div>
+            <ul>
+              <li>Built an application leveraging AI to provide book recommendations and summaries.</li>
+              <li>Designed features to enhance reading experience through personalized suggestions.</li>
+            </ul>
+          </div>
+          <div class="project-entry">
+            <div class="project-title">Mini CRM</div>
+            <ul>
+              <li>Developed a fully functional Customer Relationship Management system.</li>
+              <li>Implemented features for managing customer data, tracking interactions, and workflows.</li>
+            </ul>
+          </div>
+          <div class="project-entry">
+            <div class="project-title">CodeAlpha Image Gallery</div>
+            <ul>
+              <li>Built a responsive image gallery with lightbox preview and smooth navigation.</li>
+              <li>Implemented category filters, keyboard navigation, and hover interactions.</li>
+            </ul>
+          </div>
+          <div class="project-entry">
+            <div class="project-title">CodeAlpha Calculator</div>
+            <ul>
+              <li>Built a responsive calculator with full keyboard support and a modern UI.</li>
+              <li>Focused on precision, speed, and a clean minimal interface.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

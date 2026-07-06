@@ -1,0 +1,135 @@
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1020px) {
+  .cert-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .cert-grid { grid-template-columns: 1fr; }
+}
+
+.cert-card {
+  overflow: hidden;
+  transition: transform 0.15s ease-out, border-color 0.4s ease, box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+.cert-card:hover {
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: var(--shadow-glow);
+}
+
+.cert-card__body {
+  padding: 22px 22px 24px;
+}
+
+.cert-card__org {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+
+.cert-card__title {
+  font-size: 1.02rem;
+  font-family: var(--font-heading);
+  margin-bottom: 10px;
+  min-height: 2.5em;
+}
+
+.cert-card__date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--color-text-dim);
+  margin-bottom: 14px;
+}
+
+.cert-card__desc {
+  font-size: 0.86rem;
+  color: var(--color-text-dim);
+  margin-bottom: 20px;
+  line-height: 1.55;
+}
+
+.cert-card__view { width: 100%; justify-content: center; }
+
+/* Modal */
+.cert-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 10, 22, 0.78);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeInModal 0.3s ease;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cert-modal__panel {
+  position: relative;
+  max-width: 620px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--color-surface);
+}
+
+.cert-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: rgba(15, 23, 42, 0.6);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.cert-modal__media img,
+.cert-modal__media .placeholder-img {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  cursor: zoom-in;
+  transition: transform 0.4s var(--ease);
+}
+
+.cert-modal__media:hover img {
+  transform: scale(1.04);
+}
+
+.cert-modal__body { padding: 26px 28px 30px; }
+
+.cert-modal__title {
+  font-size: 1.3rem;
+  font-family: var(--font-heading);
+  margin-bottom: 12px;
+}
+
+.cert-modal__desc {
+  color: var(--color-text-dim);
+  font-size: 0.95rem;
+  margin-top: 14px;
+  line-height: 1.65;
+}

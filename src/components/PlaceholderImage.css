@@ -1,0 +1,53 @@
+.placeholder-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  object-fit: cover;
+}
+
+.placeholder-img--empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: rgba(248, 250, 252, 0.75);
+  position: relative;
+  overflow: hidden;
+  background-size: 220% 220%;
+  animation: gradientShift 8s ease infinite;
+}
+
+.placeholder-img--primary {
+  background-image: linear-gradient(135deg, #312e81, #1e1b4b 40%, #0f172a);
+}
+.placeholder-img--secondary {
+  background-image: linear-gradient(135deg, #4c1d95, #1e1b4b 40%, #0f172a);
+}
+.placeholder-img--accent {
+  background-image: linear-gradient(135deg, #164e63, #1e1b4b 40%, #0f172a);
+}
+
+.placeholder-img--empty::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.035) 0,
+    rgba(255, 255, 255, 0.035) 2px,
+    transparent 2px,
+    transparent 14px
+  );
+}
+
+.placeholder-img__hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  z-index: 1;
+}
+
+.placeholder-img--empty svg { z-index: 1; opacity: 0.85; }
